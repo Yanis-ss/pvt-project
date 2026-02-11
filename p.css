@@ -1,0 +1,757 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(20, 20, 20, 0.9) 50%, rgba(40, 40, 40, 0.85) 100%), 
+                url('https://example.com/tri-color2-petroleum-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1570px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.hero-content {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 30px;
+    padding: 60px 35px;
+    box-shadow: 0 25px 50px rgba(255, 215, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #000000, #ffd700, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+.hero p {
+    font-size: 1.4rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.hero-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+    animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+@media (max-width: 1024px) {
+    .main-grid { grid-template-columns: 1fr; }
+}
+
+.input-panel, .results-panel, .info-panel {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.input-panel:hover, .results-panel:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(255, 215, 0, 0.4);
+}
+
+.panel-header {
+    background: linear-gradient(90deg, #000000 0%, #ffd700 50%, #000000 100%);
+    padding: 30px 35px;
+    border-radius: 25px 25px 0 0;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-header h2, .panel-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.panel-body { padding: 35px; }
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Reduced gap to help fit elements horizontally */
+    margin-bottom: 30px;
+    justify-content: flex-start; /* Keeps elements left-aligned and in a single row on desktop */
+}
+
+.button-group {
+    display: flex;
+    gap: 10px; /* Spaces buttons evenly within the group */
+    flex-wrap: wrap; /* Allows wrapping if needed, but they should fit */
+}
+
+.control-row label {
+    font-weight: 600;
+    color: #cccccc;
+}
+
+.control-row input {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 12px;
+    color: #ffffff;
+    width: 100px; /* Slightly reduced to help fit */
+    transition: all 0.3s ease;
+}
+
+.control-row input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    outline: none;
+}
+
+.action-btn {
+    background: linear-gradient(45deg, #000000, #ffd700);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+}
+
+.action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.7);
+}
+
+.action-btn.update {
+    background: linear-gradient(45deg, #ffd700, #000000);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+}
+
+.action-btn.update:hover {
+    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.7);
+}
+
+.action-btn.calculate {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 1.3rem;
+}
+
+.forms-container { margin-bottom: 25px; }
+
+.oil-form {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: all 0.4s ease;
+}
+
+.oil-form:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.03);
+}
+
+.oil-form h3 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+}
+
+.form-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 500;
+    color: #cccccc;
+    margin-bottom: 8px;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 12px;
+    color: #ffffff;
+    transition: all 0.4s ease;
+}
+
+.form-field input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    outline: none;
+}
+
+.form-field select {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.08);   
+    border: 1px solid rgba(255, 165, 0, 0.35); 
+    border-radius: 15px;
+    color: #f8f9fa;
+    transition: all 0.4s ease;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+
+.form-field select:hover {
+    border-color: #ffb84d; 
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.45);
+}
+
+
+.form-field select:focus {
+    border-color: #ff8c00; 
+    box-shadow: 0 0 28px rgba(255, 140, 0, 0.55);
+    outline: none;
+}
+
+
+select option {
+    background-color: rgba(20, 20, 20, 0.9);
+    color: #bab50e;
+}
+
+select option:checked {
+    background: linear-gradient(45deg, #ffb84d, #ff8c00, #8b4513);
+    color: #706800;
+}
+
+.data-table { overflow-x: auto; }
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.results-table th, .results-table td {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.results-table th {
+    background: linear-gradient(90deg, #000000, #ffd700, #000000);
+    color: white;
+    font-weight: 700;
+}
+
+.results-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.results-table tr:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #000000, #ffd700);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 25px;
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+}
+
+.metric-card h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.aae-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+}
+
+.error-positive { color: #ffd700; }
+
+.error-negative { color: #000000; }
+
+.info-panel .panel-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease;
+}
+
+.info-panel .panel-body:not(.collapsed) {
+    max-height: 500px;
+}
+
+.collapsible { cursor: pointer; }
+
+.toggle-icon { transition: transform 0.4s ease; }
+
+.collapsed + .toggle-icon { transform: rotate(180deg); }
+
+.info-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.info-panel li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.info-panel li:last-child { border-bottom: none; }
+
+.info-panel strong { color: #ffd700; }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.8rem; }
+    .panel-body { padding: 25px; }
+    .form-group { grid-template-columns: 1fr; }
+    .control-row { /* Stacks elements vertically on mobile */
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .button-group { /* Stacks buttons vertically on mobile */
+        flex-direction: column;
+        gap: 10px;
+    }
+    .control-row input, .control-row .button-group { /* Full-width for easier interaction on mobile */
+        width: 100%;
+    }
+}
+
+#reset {
+    background: linear-gradient(45deg, #ffd700, #000000);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    letter-spacing: 0.5px;
+}
+
+#reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+    font-size: 18px;
+    color: #ffffff;
+}
+
+#reset:active {
+    transform: scale(0.97);
+    box-shadow: 0 15px 25px rgba(255, 215, 0, 0.8);
+}
+
+#saveBtn {
+    background: linear-gradient(45deg, #ffd700, #000000);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    letter-spacing: 0.5px;
+}
+
+#saveBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+    font-size: 18px;
+    color: #ffffff;
+}
+
+#saveBtn:active {
+    transform: scale(0.97);
+    box-shadow: 0 15px 25px rgba(255, 215, 0, 0.8);
+}
+
+#loadBtn {
+    background: linear-gradient(45deg, #ffd700, #000000);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    letter-spacing: 0.5px;
+}
+
+#loadBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+    font-size: 18px;
+    color: #ffffff;
+}
+
+#loadBtn:active {
+    transform: scale(0.97);
+    box-shadow: 0 15px 25px rgba(255, 215, 0, 0.8);
+}
+
+.wave-bg {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 350px;
+    z-index: -1;
+    overflow: hidden;
+}
+panel-body collapsed
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 140px;
+    background: rgba(255, 215, 0, 0.25);
+    border-radius: 100%;
+    filter: blur(25px);
+}
+
+.wave1 { animation: waveMove1 10s linear infinite; }
+.wave2 {
+    bottom: 25px;
+    opacity: 0.4;
+    animation: waveMove2 6s linear infinite;
+    transform: scaleY(1.5);
+}
+.wave3 {
+    bottom: 50px;
+    opacity: 0.3;
+    animation: waveMove3 4s linear infinite;
+    transform: scaleY(0.9);
+}
+
+@keyframes waveMove1 {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes waveMove2 {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-70%); }
+}
+
+@keyframes waveMove3 {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-90%); }
+}
+
+.tri-color2-petroleum-accent { color: #ffd700; }
+.tri-color2-petroleum-shadow { box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3); }
+.tri-color2-petroleum-border { border: 1px solid rgba(255, 215, 0, 0.4); }
+
+#oilCount{
+    width: min-content;
+    
+}
+
+
+.info-panel .panel-body.collapsed {
+    max-height: 150px; /* Keeps it at 200px when collapsed, showing the initial content */
+}
+.info-panel .panel-body:not(.collapsed) {
+    max-height: 800px; /* Increased to accommodate the full expanded content */
+}
+.collapsible {
+    cursor: pointer;
+}
+.toggle-icon {
+    transition: transform 0.4s ease;
+}
+
+.info-panel .panel-body.collapsed ~ .panel-header .toggle-icon {
+    transform: rotate(0deg); /* Chevron down when collapsed */
+}
+.info-panel .panel-body:not(.collapsed) ~ .panel-header .toggle-icon {
+    transform: rotate(180deg); /* Chevron up when expanded */
+}
+.social-icons a svg {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover svg {
+  transform: scale(1.15);
+  opacity: 0.85;
+}
+.social-icons {
+    display: flex;
+    justify-content: center;   /* Center horizontally */
+    align-items: center;
+    gap: 20px;                  /* Space between icons */
+    margin-top: 20px;
+}
+
+.social-icons a svg {
+    width: 60px;   /* Make icons larger */
+    height: 60px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.social-icons a:hover svg {
+    transform: scale(1.2);
+    opacity: 0.9;
+}
+/* Styles for the load options container */
+#loadOptions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.25);
+    transition: all 0.3s ease;
+    flex-wrap: wrap;
+}
+
+/* Label styling */
+#loadOptions label {
+    font-weight: 600;
+    color: #e2d9b7;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+/* Select dropdown styling */
+#loadOptions select {
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 12px;
+    color: #fff7d1;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+/* Hover effect for select */
+#loadOptions select:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+}
+
+/* Focus effect for select */
+#loadOptions select:focus {
+    border-color: #ffcc00;
+    box-shadow: 0 0 25px rgba(255, 204, 0, 0.55);
+    outline: none;
+}
+
+/* Dropdown options */
+#loadOptions select option {
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #fffbe6;
+}
+
+/* Selected option color */
+#loadOptions select option:checked {
+    background-color: #ffd700;
+    color: #000;
+}
+
+/* Button styling */
+#loadOptions button {
+    background: linear-gradient(45deg, #ffd700, #ffb700);
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    white-space: nowrap;
+}
+
+/* Hover effect for buttons */
+#loadOptions button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+}
+
+/* Active effect for buttons */
+#loadOptions button:active {
+    transform: scale(0.97);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.75);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    #loadOptions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 15px;
+    }
+    #loadOptions label {
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    #loadOptions select {
+        width: 100%;
+        min-width: unset;
+    }
+    #loadOptions button {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+/* Wrapper */
+.menu-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 15px; 
+}
+
+/* Main Button */
+#menu {
+    background: linear-gradient(45deg, #000000, #ffd700);
+    color: white;
+    padding: 14px 32px;
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    transition: 0.3s ease;
+    margin-top: 20px;
+}
+
+#menu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Dropdown */
+.menu-options {
+    display: flex;
+    gap: 15px;
+
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, 10px);
+
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(20px);
+    padding: 15px 25px;
+
+    border: 1px solid rgba(255,215,0,0.35);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(255,215,0,0.3);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.35s ease;
+    z-index: 999;
+}
+
+/* Show dropdown on hover */
+.menu-wrapper:hover .menu-options {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+/* Links inside the dropdown */
+.menu-options a {
+    color: #ffd700;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.menu-options a:hover {
+    background: rgba(255, 215, 0, 0.2);
+    color: white;
+}
+
+
+.btn-download {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(45deg, #000000, #ffd700);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+    width: 35%; /* Optional: full width like Calculate */
+}
+
+.btn-download:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 140, 0, 0.6);
+}

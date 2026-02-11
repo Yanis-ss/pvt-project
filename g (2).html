@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standing Correlation Calculator</title>
+    <link rel="stylesheet" href="g (2).css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.124.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.clouds.min.js"></script>
+</head>
+<body>
+    <div id="vanta-bg"></div>
+
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-flask"></i> Standing Correlation Calculator</h1>
+                <p>Precision Oil Formation Volume Factor (Bo) Analysis</p>
+
+                <div class="hero-glow"></div>
+                
+                <div class="menu-wrapper">
+                    <button id="menu">Menu</button>
+
+                    <div class="menu-options">
+                        <a href="t.html">Glaso</a>
+                        <a href="e.html">El Marhoun</a>
+                        <a href="p.html">Petrosky </a>
+                        <a href="index.html">Correlations</a>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <section class="input-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-cogs"></i> Input Parameters</h2>
+                </div>
+                <div class="panel-body">
+
+                    <div class="control-row">
+                        <label for="oilCount">Number of Oils:</label>
+                        <input type="number" id="oilCount" onclick="updateOilForms()" min="1" max="10" value="1">
+                        <small class="error-msg"></small>
+                        <button id="reset">Reset</button>
+                        <button id="saveBtn" class="btn">Save</button>
+                        <button id="loadBtn" class="btn">Load</button>
+                        
+                    </div>
+
+                    <div id="loadOptions" style="display: none; margin-top: 10px;">
+                        <label for="loadSelect">Select a saved set:</label>
+                        <select id="loadSelect"></select>
+                        <button id="loadSelected">Load</button>
+                        <button id="deleteSelected">Delete</button>
+                    </div>
+
+                    <div id="message" style="margin-top: 10px; color: #00ffbf; font-weight: bold;"></div>
+
+                    <div id="oilForms" class="forms-container"></div>
+                    <button onclick="calculateBo()" class="action-btn calculate">
+                        <i class="fas fa-rocket"></i> Calculate Bo
+                    </button>
+                    <button id="downloadPDF" class="btn-download">Download Results as PDF</button>
+
+                </div>
+            </section>
+
+            <section class="results-panel" id="resultsSection" style="display: none;">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-bar"></i> Results</h2>
+                </div>
+                <div class="panel-body">
+                    <div id="resultsTable" class="data-table"></div>
+                    <div class="metric-card" id="aaeResult"></div>
+                </div>
+            </section>
+        </div>
+
+        <section class="info-panel">
+            <div class="panel-header collapsible" onclick="toggleInfo()">
+                <h3><i class="fas fa-info-circle"></i> Formula Details</h3>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="panel-body collapsed">
+                <p><strong>Bo = 0.9759 + 0.00012 × [Rs × (γg/γo)^0.5 + 1.25 × T(°F)]^1.2</strong></p>
+                <ul>
+                    <li><strong>Bo</strong>: Oil Formation Volume Factor (rb/STB)</li>
+                    <li><strong>Rs</strong>: Gas solubility (scf/STB)</li>
+                    <li><strong>T</strong>: Temperature (°F)</li>
+                    <li><strong>γg</strong>: Gas specific gravity</li>
+                    <li><strong>γo</strong>: Oil specific gravity</li>
+                    <li><strong>API</strong>: API gravity (°API)</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="g.js"></script>
+    <script>
+        VANTA.CLOUDS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            skyColor: 0x0f0f1f,
+            cloudColor: 0xffffff,
+            cloudShadowColor: 0x111111,
+            speed: 1.2
+        });
+    </script>
+
+    <!-- Social Icons -->
+    <div class="social-icons" style="display:flex; gap:14px; align-items:center;">
+        <a href="https://www.linkedin.com/in/yanis-sadaoui-713325393" target="_blank" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+                <path fill="#0A66C2" d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 7.5H7.5V18h2V10.5zM8.5 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM16.5 18v-3.5c0-1.9-1-2.5-2.3-2.5-1.1 0-1.6.6-1.9 1v-1h-2v8h2v-4c0-.9.2-1.8 1.3-1.8 1 0 1 1 1 1.9V18h2z"/>
+            </svg>
+        </a>
+
+        <a href="https://github.com/Yanis-ss" target="_blank" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+                <path fill="#ffffff" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.48 
+                0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.17-1.11-1.48-1.11-1.48-.91-.64.07-.63.07-.63 
+                1 .07 1.53 1.07 1.53 1.07.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 
+                0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 
+                1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 
+                0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.8 0 .26.18.58.69.48A10 10 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+            </svg>
+        </a>
+
+        <a href="https://www.instagram.com/yanis._sad/" target="_blank" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+                <path fill="#E1306C" d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 
+                0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.5A5.5 5.5 0 1 0 17.5 
+                13 5.51 5.51 0 0 0 12 7.5zm0 9A3.5 3.5 0 1 1 15.5 13 3.5 3.5 0 0 1 12 16.5zm4.25-9.88a1.12 1.12 0 1 1-1.12 
+                1.12 1.12 1.12 0 0 1 1.12-1.12z"/>
+            </svg>
+        </a>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+</body>
+</html>

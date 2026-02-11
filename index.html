@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculs Pétroliers</title>
+    <!-- Default: CSS1 -->
+    <link id="theme-style" rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+    <button id="switchTheme" class="theme-btn">
+        <i class="fas fa-sync-alt"></i> Switch Theme
+    </button>
+
+    <h1 class="title">
+        <i class="fas fa-oil-can"></i> Sélection du Calcul
+    </h1>
+
+    
+        <!-- 3 -->
+        <div class="card">
+            <h2><i class="fas fa-chart-line"></i> Facteur volumétrique de fond (Bob)</h2>
+            <ul class="methods">
+                <a href="g (2).html"><li>Standing (1947)</li></a>
+                <a href="t.html"><li>Glaso (1980)</li></a>
+                <a href="e.html"><li>El Marhoun (1988)</li></a>
+                <a href="p.html"><li>Petrosky-Farshad (1993)</li></a>
+            </ul>
+        </div>
+
+
+    </div>
+<script>
+document.getElementById("switchTheme").addEventListener("click", function () {
+    let theme = document.getElementById("theme-style");
+
+    if (theme.getAttribute("href") === "style.css") {
+        theme.setAttribute("href", "style2.css");
+    } else {
+        theme.setAttribute("href", "style.css");
+    }
+});
+</script>
+</body>
+</html>
